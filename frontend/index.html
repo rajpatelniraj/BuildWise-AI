@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildWise AI · घर का बजट</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f1;color:#192f43;font:16px/1.52 system-ui,"Nirmala UI",sans-serif}main,nav{max-width:1110px;width:94%;margin:auto}nav,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}header{background:white;border-bottom:1px solid #dae0e4}nav{padding:16px 0}strong{font-size:23px;letter-spacing:-.7px}em{font-style:normal;color:#bf511a}button,input,select{font:inherit;color:inherit;padding:9px 11px;border-radius:8px;border:1px solid #cbd5dc;background:white;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#be491c}button:focus-visible,input:focus-visible{outline:3px solid #eca45f}.hot{background:#ffb35d;border-color:#ffb35d;color:#172e40}input,select{display:block;width:100%;margin-top:4px}section,.hero{padding:23px;background:white;border-radius:16px;margin:18px 0;border:1px solid #dee3e5}h1,h2,p{margin:0 0 9px}h1{font-size:clamp(26px,3vw,39px)}h2{font-size:21px}p,small,label{color:#516375}label,small{font-size:14px}label{display:block;font-weight:600;min-width:0}.hero{background:#132f47;color:white;position:relative;overflow:hidden;padding:28px}.hero small,.hero p{color:#c8d9e7}.hero svg{position:absolute;top:2px;right:3%;width:220px;opacity:.85}.hero h1{width:75%}.hero p{max-width:72%}.stats,.grid,.split{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.stats{margin-top:22px;position:relative}.stats div{background:#22435c;border-radius:11px;padding:15px}.stats b{font-size:clamp(19px,2.5vw,29px);display:block;overflow-wrap:anywhere}.stats div:first-child b{color:#ffc078}.grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}.split{grid-template-columns:1fr 1fr}.split>div{padding:14px;background:#f3f6f8;border-radius:10px;min-width:0}.split .grid{grid-template-columns:1fr 1fr}.pill{color:#9a440b;background:#fff1da;padding:5px 10px;border-radius:6px;font-size:14px}#insight{padding:14px;border-left:4px solid #ed9145;background:#fff6e8;margin:16px 0 0;white-space:pre-line}#tips{margin:8px 0;color:#24575a}#materials{margin-top:18px}.mat{display:grid;grid-template-columns:1.25fr repeat(4,1fr) 1.1fr;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #e5e9eb}.mat b,.mat output{overflow-wrap:anywhere}.mat input{font-weight:500}.mat output{font-weight:700}#expenses div{padding:8px 0;border-top:1px solid #ddd;overflow-wrap:anywhere}.bad{color:#972e1f;background:#fff0ea}#notice{color:#9a310e}footer{padding-bottom:35px}#status{font-size:14px}input:invalid{background:#fff0ea}
+@media(max-width:760px){.hero svg{display:none}.hero h1,.hero p{width:100%;max-width:100%}.stats,.split{grid-template-columns:1fr}.stats{gap:7px}.stats div{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:10px}.grid,.mat{grid-template-columns:repeat(2,minmax(0,1fr))}.mat b{grid-column:1/-1}.mat output{grid-column:1/-1}section,.hero{padding:15px}button{font-size:14px}nav,.row{gap:7px}}
+@media print{button,#addExpense,#status,footer{display:none!important}body{font-size:12px;background:white}.hero,.stats div{background:white;color:#132f47}.hero small,.hero p,.stats div:first-child b{color:#132f47}.hero svg{display:none}.stats{grid-template-columns:repeat(3,1fr)}.mat{grid-template-columns:1.25fr repeat(4,1fr) 1.1fr;break-inside:avoid}.grid{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1fr 1fr}input{padding:3px;border:none}section{break-inside:avoid;margin:8px 0;padding:10px}}
+[hidden]{display:none!important}#panel .grid{align-items:end}#panel button{font-size:14px}#panel small{display:block;margin-top:7px}button:disabled{opacity:.5}#printed{display:none}#status{overflow-wrap:anywhere}#active{overflow-wrap:anywhere}#panel{padding:17px 22px}#list{min-width:0}
+@media print{#panel,#connection{display:none}#printed{display:block;font-size:20px;font-weight:bold}}
+</style><link rel="stylesheet" href="/assets/account.css"><link rel="stylesheet" href="/assets/voice.css"><link rel="stylesheet" href="/assets/report.css">
+<header><nav><strong>◩ BuildWise <em>AI</em></strong><div class="row" id="actions" hidden><button id="logout">लॉग आउट</button><button id="reset">नया बजट</button><button id="save">सेव करें</button><button id="print" class="hot">प्रिंट / PDF</button></div></nav></header>
+<div id="auth" hidden>
+<div><span class="pill">BuildWise AI &nbsp; / &nbsp; 07</span><h1>घर का बजट और काम की प्रगति एक जगह देखें।</h1>
+<p>हर घर के लिए अलग हिसाब रखें। ठेकेदार के भाव मिलाएँ और अगला काम तय करें।</p><small>खाता इसी स्थानीय सर्वर पर बनता है। पासवर्ड भूलने पर अपने आप रीसेट करने का विकल्प नहीं है।</small></div>
+<section><h2 id="heading">लॉग इन करें</h2><form id="signin" method="post">
+<label>यूज़रनेम<input id="user" autocomplete="username" required pattern="[A-Za-z][A-Za-z0-9_]{2,31}" maxlength="32" placeholder="जैसे build_user"></label>
+<label>पासवर्ड<input id="pass" autocomplete="current-password" type="password" required minlength="12" maxlength="128"></label>
+<small>यूज़रनेम अंग्रेज़ी अक्षर से शुरू करें। 3–32 अक्षर, अंक या _ रखें। पासवर्ड 12–128 अक्षर का रखें।</small>
+<button class="hot" id="submit">लॉग इन करें</button></form><button id="switch">नया खाता बनाएँ</button><p id="error" role="alert"></p></section></div>
+<main hidden id="workspace">
+<section id="dash"><div class="row"><h2>मेरा डैशबोर्ड</h2><small id="identity"></small><button id="sync">फिर से देखें</button></div>
+<div class="metrics"><div>सेव किए प्रोजेक्ट<b id="savedCount"></b></div><div>कुल बजट<b id="budgets"></b></div><div>दर्ज भुगतान<b id="payments"></b></div></div>
+<div id="myProjects"></div><small>ऊपर के आँकड़ों में केवल सेव किए प्रोजेक्ट शामिल हैं।</small></section>
+<section id="admin" hidden><h2>एडमिन • खाते</h2><small>खाता रोकने पर सभी सक्रिय लॉगिन समाप्त होंगे। प्रोजेक्ट बने रहेंगे।</small><div id="users"></div></section>
+
+<div id="notice" role="alert"></div><section id="panel">
+<div class="row"><h2>मेरे प्रोजेक्ट</h2><small id="connection" role="status">सर्वर से जुड़ रहे हैं…</small></div>
+<div class="grid"><label>प्रोजेक्ट का नाम<input id="name" value="मेरा घर" maxlength="70" required></label><label>सेव किए प्रोजेक्ट<select id="list"><option>चुनें</option></select></label>
+<button id="open">चुना हुआ खोलें</button><button id="copy">कॉपी बनाएँ</button></div>
+<div class="row"><div class="row"><button id="export">बैकअप डाउनलोड</button><button id="import">JSON लाएँ</button><input hidden type="file" id="file" accept=".json"></div><button class="bad" id="delete" disabled>खुला प्रोजेक्ट हटाएँ</button></div>
+<small id="active">नया बजट • उदाहरण के आँकड़े</small></section>
+<section id="tracking"><div class="row"><h2>निर्माण की प्रगति</h2><b id="doneCount"></b></div>
+<progress id="bar" max="8"></progress>
+<p>पूरे हुए चरण चुनें। यह आठ चरणों की साधारण गिनती है। खर्च और वास्तविक काम का प्रतिशत अलग हो सकता है।</p>
+<div id="stages"></div>
+<div class="row"><label>पूरा करने की तय तारीख<input id="target" type="date" min="1900-01-01" max="2200-12-31"></label><label style="flex:1;min-width:180px">अगला काम या नोट<input id="note" maxlength="300" placeholder="जैसे खिड़कियों की दर लें"></label></div>
+<small id="due"></small></section>
+<section id="voice">
+<div class="row"><h2>आवाज़ से बजट सँभालें</h2><select aria-label="जवाब की भाषा" id="dialect" style="width:auto"><option value="hi">हिंदी</option><option value="bho">भोजपुरी</option></select></div>
+<p>माइक चालू करने पर ब्राउज़र आपकी आवाज़ अपनी सेवा को भेज सकता है। निजी जानकारी न बोलें।</p>
+<div class="row"><button disabled id="mic" class="hot">माइक शुरू करें</button><input maxlength="160" autocomplete="off" spellcheck="false" id="heard" aria-label="सुना हुआ सवाल" placeholder="बोलें या लिखें"><button id="check">जाँचें</button></div>
+<small id="voiceStatus" role="status"></small>
+<div id="samples"></div>
+<div id="voiceBox" hidden><b id="answer" aria-live="polite"></b><div class="row">
+<div id="change" hidden><button class="hot" id="accept">पुष्टि करें</button> <button id="reject">रद्द करें</button></div>
+<div><button id="speak">जवाब सुनें</button> <button id="silence" hidden>आवाज़ रोकें</button></div>
+</div><small id="playState"></small></div>
+</section>
+<section class="row" id="drawing"><div><h2>नक्शे से माप लें</h2><small>फोटो या PDF पर कमरे, दीवारें और बाहरी सीमा चिन्हित करें।</small></div><button class="hot" id="launch">नक्शा खोलें</button></section>
+<dialog id="studio" style="width:98vw;max-width:1400px;height:95vh;border:0;border-radius:12px;padding:0"><iframe id="editor" title="नक्शे की जाँच" style="width:100%;height:100%;border:0"></iframe></dialog>
+<section class="row" id="quotes"><div><h2>ठेकेदार का कोटेशन जाँचें</h2><small>बिल की दरें अपने स्थानीय भाव से मिलाएँ।</small></div><button class="hot" id="quoteOpen">कोटेशन पढ़ें</button></section>
+<dialog id="quoteDialog" style="width:98vw;max-width:1290px;height:94vh;padding:0;border:0;border-radius:14px"><iframe id="quoteFrame" title="कोटेशन जाँच" style="width:100%;height:100%;border:0"></iframe></dialog>
+<div id="printed"></div>
+<div class="hero">
+<svg viewBox="0 0 250 170" aria-hidden="true" fill="none" stroke="#a0cce2" stroke-width="1.5"><path d="M12 128L101 162 243 104 155 72Z M37 119V67L80 26 127 82V151M80 26L181 9 229 53 127 82M229 53V110L127 151 37 119 M36 67L127 96 M57 126V91L82 100V135 M146 94L174 85V112L146 122Z M186 81L213 72V97L186 108Z"/><path stroke="#ffb35d" stroke-width="3" d="M27 72L79 21 131 83 238 52 184 4 79 21"/></svg>
+<small>निर्माण योजना &nbsp; / &nbsp; 07</small><h1>घर बनाने में कितना खर्च आएगा?</h1><p>एक ही मात्रा पर स्थानीय भाव और दो कोटेशन मिलाएँ। शुरुआती आँकड़े केवल अभ्यास के लिए हैं।</p>
+<div class="stats"><div><small>चुने मदों का अनुमान</small><b id="total">—</b></div><div><small>प्रति वर्ग फ़ुट</small><b id="rate">—</b></div><div><small>बजट का अंतर</small><b id="gap">—</b></div></div></div>
+<div class="row"><span id="status" role="status">बदलाव सेव करने के लिए ऊपर बटन दबाएँ।</span><span class="pill">SQLite • स्थानीय सर्वर</span></div>
+<section id="agents">
+<div class="row"><h2>बजट की जाँच</h2><button id="analyze" class="hot">5 एजेंट से जाँचें</button></div>
+<small id="progress" role="status">मौजूदा आँकड़ों का स्थानीय विश्लेषण • सेव करना आवश्यक नहीं है।</small>
+<div id="report" hidden>
+<div class="row"><h2 id="reportTitle"></h2><button id="reportPDF">रिपोर्ट प्रिंट / PDF</button></div>
+<div id="priority"></div><div id="cards"></div>
+<small>LangGraph • यह हिसाब आपकी भरी हुई दरों पर आधारित है। कम कीमत चुनने से पहले काम का दायरा, ग्रेड, टैक्स और ढुलाई की शर्तें मिलाएँ।</small>
+</div>
+</section>
+
+<div id="plan">
+<section><h2>01 &nbsp; निर्माण क्षेत्र और बजट</h2>
+<div class="grid"><label>प्लॉट की चौड़ाई (फ़ुट)<input id="width" type="number" min=".01" value="23"></label><label>लंबाई (फ़ुट)<input id="length" type="number" min=".01" value="50"></label><label>सभी मंज़िलों का निर्मित क्षेत्र (वर्ग फ़ुट)<input id="area" type="number" min=".01" value="900"></label><label>कुल बजट (₹)<input id="budget" type="number" value="1500000"></label></div>
+<small id="plot"></small></section>
+<section><div class="row"><h2>02 &nbsp; सामग्री और दरें</h2><select style="width:auto" id="mode" aria-label="मात्रा का आधार"><option value="factor">प्रति वर्ग फ़ुट मात्रा</option><option value="fixed">सीधे कुल मात्रा</option></select></div>
+<p>दरें एक ही ग्रेड और इकाई में भरें। मात्रा के लिए अपने इंजीनियर की सूची लें। सीमेंट और ईंट को अगली पूरी इकाई तक गिना जाता है।</p>
+<div id="materials"></div><div class="row"><b id="matTotal"></b><small>सभी दरें ₹ में</small></div>
+<div class="grid"><label>मज़दूरी (₹ कुल)<input id="labour" type="number" value="320000"></label><label>अन्य काम व टैक्स (₹)<input id="other" type="number" value="355000"></label><label>ढुलाई के ट्रिप<input id="trips" type="number" value="8"></label><label>प्रति ट्रिप (₹)<input id="fare" type="number" value="2400"></label></div>
+<div class="row"><label>अतिरिक्त गुंजाइश (%)<input id="extra" type="number" max="100" value="5"></label><b id="freight"></b></div>
+<small>अन्य काम में बिजली, प्लंबिंग, फिनिशिंग और छूटे खर्च अपनी ज़रूरत के अनुसार जोड़ें। ढुलाई दो बार न जोड़ें।</small></section>
+<section><h2>03 &nbsp; ठेकेदारों की तुलना</h2><p>ऊपर की सामग्री दरें और नीचे के कुल खर्च इस्तेमाल होंगे। तुलना में अतिरिक्त गुंजाइश शामिल नहीं है।</p><div class="split" id="offers"></div><div id="insight" aria-live="polite"></div><small>भाव का अंतर केवल जाँच का संकेत है। काम का दायरा, गुणवत्ता और कर मिलाकर देखें।</small></section>
+</div>
+<section><h2>04 &nbsp; अब तक का खर्च</h2><form id="addExpense" class="grid"><label>तारीख<input required id="date" type="date"></label><label>मद<input id="item" required maxlength="60" placeholder="जैसे सीमेंट"></label><label>राशि (₹)<input id="amount" type="number" required min=".01" step=".01" max="1000000000"></label><button class="hot">खर्च जोड़ें</button></form>
+<div id="expenses"></div><b id="paid"></b><p id="tips"></p></section>
+<footer><small>यह प्रारंभिक हिसाब है। उदाहरण की मात्रा और दरें किसी वास्तविक भवन का डिज़ाइन या स्थानीय बाज़ार सर्वे नहीं हैं। सेव किया डेटा इस कंप्यूटर की SQLite फ़ाइल में रहता है। साझा कंप्यूटर पर लॉग आउट करें।</small></footer></main>
+<script src="/assets/app.js"></script><script src="/assets/report.js"></script><script src="/assets/commands.js"></script><script src="/assets/voice.js"></script><script src="/assets/account.js"></script></html>

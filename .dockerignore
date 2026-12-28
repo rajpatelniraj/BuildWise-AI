@@ -1,0 +1,11 @@
+**
+!requirements.txt
+!backend/
+!backend/**
+!frontend/
+!frontend/**
+!manage.py
+**/__pycache__/
+**/*.pyc
+**/*.sqlite*
+**/.env

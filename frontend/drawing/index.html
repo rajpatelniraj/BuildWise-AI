@@ -1,0 +1,35 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
+<title>BuildWise • नक्शे की माप</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>◩ BuildWise &nbsp; / &nbsp; नक्शे की माप</strong><button id="close">बजट पर लौटें ×</button></header>
+<main>
+<div class="row" id="source"><button id="pick" class="hot">JPG, PNG या PDF चुनें</button><input hidden type="file" accept=".jpg,.jpeg,.png,.pdf" id="file">
+<button id="demo">उदाहरण देखें</button><label hidden id="pages">पेज <select id="page"></select></label>
+<small>फ़ाइल इसी ब्राउज़र में पढ़ी जाती है। अधिकतम 15 MB।</small></div>
+<p id="msg" role="status">पहले उदाहरण खोलें या सीधे ऊपर से अपना नक्शा चुनें।</p>
+<div class="work" hidden id="work">
+<section>
+<div class="row" id="tools">
+<button data-tool="scale">स्केल</button><button data-tool="outline">बाहरी सीमा</button><button data-tool="room">कमरा</button><button data-tool="wall">दीवार</button><button data-tool="door">दरवाज़ा</button><button data-tool="window">खिड़की</button></div>
+<div class="row" id="params">
+<label id="known">असल दूरी (फ़ुट) <input id="feet" type="number" step="any" min=".01" value="10"></label>
+<label id="naming" hidden>नाम <input id="label" maxlength="32" placeholder="जैसे रसोई"></label>
+<button id="finish">आकृति पूरी करें</button><button id="undo">↶ पिछला हटाएँ</button><button id="cancel">अधूरा हटाएँ</button>
+<label>ज़ूम <select id="zoom"><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></label></div>
+<div id="viewport"><canvas id="map" aria-label="बिंदु लगाने के लिए नक्शा"></canvas></div>
+<small id="scaleInfo"></small>
+</section>
+<aside>
+<h2>माप का सारांश</h2>
+<div id="summary"></div><div id="entries"></div>
+<div class="actions">
+<button id="use" class="hot">बजट में क्षेत्र लगाएँ</button>
+<button id="download">माप की CSV</button><button id="print">नक्शा / PDF</button>
+</div>
+<small>बजट में केवल इस पेज की बाहरी सीमा जाती है। कमरों का जोड़ अलग है। साझी दीवार एक बार मापें।</small>
+</aside></div>
+<p>माप बिंदु आप लगाते हैं। स्केल दोनों दिशाओं में समान होना चाहिए। तिरछी फ़ोटो से गलत माप आ सकते हैं। यह शुरुआती हिसाब है। अंतिम मात्रा अपने इंजीनियर से मिलाएँ।</p>
+<small>माप अस्थायी हैं। पेज, फ़ाइल या प्रोजेक्ट बदलने और रीफ़्रेश करने से पहले CSV या PDF निकालें। बजट सेव करने से नक्शा सेव नहीं होगा।</small>
+</main>
+<script src="geometry.js"></script><script src="drawing.js"></script></html>

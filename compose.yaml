@@ -1,0 +1,10 @@
+services:
+  buildwise:
+    build: .
+    ports:
+      - "127.0.0.1:8793:8793"
+    volumes:
+      - buildwise_data:/app/data
+    restart: unless-stopped
+volumes:
+  buildwise_data:

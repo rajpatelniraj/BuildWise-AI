@@ -1,0 +1,25 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob:; connect-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
+<title>BuildWise • कोटेशन जाँच</title><link rel="stylesheet" href="style.css">
+<header><strong>◩ BuildWise &nbsp; / &nbsp; कोटेशन जाँच</strong><button id="close">वापस जाएँ ×</button></header>
+<main inert>
+<section id="source">
+<div class="row"><button id="choose" class="hot">बिल की फोटो या PDF चुनें</button><input hidden type="file" id="file" accept=".jpg,.jpeg,.png,.pdf">
+<select id="lang" aria-label="OCR भाषा"><option value="eng+hin">English + हिंदी</option><option value="eng">English</option><option value="hin">हिंदी</option></select>
+<button id="demo">उदाहरण पढ़ें</button></div>
+<p>JPG, PNG या PDF • 12 MB तक • अधिकतम 5 पेज। ऐप फ़ाइल इसी ब्राउज़र में पढ़ता है। नया स्कैन या यह विंडो बंद करने पर पिछला पाठ और चयन हटेंगे।</p>
+<details id="edit"><summary>बिल का टेक्स्ट देखें, सुधारें या पेस्ट करें</summary>
+<textarea id="text" autocomplete="off" spellcheck="false" aria-label="बिल का पाठ" placeholder="Cement 50 kg bag Rate 420&#10;Steel kg Rate 65"></textarea>
+<button id="parse">टेक्स्ट से फिर पढ़ें</button></details>
+<div id="status" role="status">पहले उदाहरण आज़माएँ या नीचे दरें खुद भरें।</div>
+</section>
+<section><div class="row"><h2>दरें मिलाएँ</h2><label>ठेकेदार <select id="target"><option value="a">A</option><option value="b">B</option></select></label></div>
+<p>बजट की मात्रा और स्थानीय दरें नीचे हैं। मूल बिल से सामग्री, ग्रेड, इकाई और कर मिलाकर हर सही दर पर टिक करें। केवल चुनी हुई दरें कुल में आएँगी।</p>
+<div id="items"></div></section>
+<section><h2 id="title">चुनी गई सामग्री की रिपोर्ट</h2><div id="summary"></div>
+<p id="explain"></p>
+<p>स्थानीय भाव आपके बजट से हैं। वास्तविक बचत की गारंटी नहीं है। इसमें अलग से मज़दूरी, ढुलाई, टैक्स या गुंजाइश नहीं जोड़ी गई है।</p>
+<div class="row"><button id="print">विस्तृत रिपोर्ट / PDF</button><button id="apply" class="hot">चुनी दरें बजट में लगाएँ</button></div>
+</section>
+</main>
+<script src="vendor/tesseract.min.js"></script><script src="parser.js"></script><script src="quote.js"></script></html>

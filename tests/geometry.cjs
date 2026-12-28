@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {area,dist,valid,measure}=require('../frontend/drawing/geometry.js');
+const points=arr=>arr.map(([x,y])=>({x,y}));
+const rect=points([[150,120],[1050,120],[1050,720],[150,720]]);
+const r=10/dist(...points([[150,780],[450,780]]));
+assert.equal(r,1/30);
+assert.equal(measure({type:'outline',points:rect},r),600);
+assert.equal(measure({type:'wall',points:rect.slice(0,2)},r),30);
+assert.equal(measure({type:'room',points:rect},2*r),2400);
+assert.equal(valid(rect),true);
+assert.equal(valid(rect.slice(0,2)),false);
+assert.equal(valid(points([[0,0],[5,5],[0,5],[4,0]])),false);
+assert.equal(valid(points([[0,0],[1,0],[2,0]])),false);
+assert.equal(area(points([[0,0],[4,0],[4,2],[2,2],[2,4],[0,4]])),12);
+assert.equal(measure({type:'window',points:[]},r),1);
+console.log('10 geometry checks passed');
